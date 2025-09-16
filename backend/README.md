@@ -1,12 +1,12 @@
 # realtime-api-web-console（バックエンド）
 
-AIとのリアルタイムなやり取りを行う為の実験用リポジトリのバックエンド側の実装です。
+AI とのリアルタイムなやり取りを行う為の実験用リポジトリのバックエンド側の実装です。
 
-主にWebSocketでリアルタイムにAIとやり取りをする為のエンドポイントが実装されています。
+主に WebSocket でリアルタイムに AI とやり取りをする為のエンドポイントが実装されています。
 
 ## Getting Started
 
-MacOSを利用する前提の手順になります。
+MacOS を利用する前提の手順になります。
 
 ### 環境変数の設定
 
@@ -20,7 +20,7 @@ export NIJIVOICE_API_KEY="https://platform.nijivoice.com/ で発行したAPIキ�
 export OPENAI_API_KEY="https://platform.openai.com/settings/organization/api-keys で発行したAPIキー"
 ```
 
-### uvのインストール
+### uv のインストール
 
 Homebrew でインストールを実施します。
 
@@ -28,17 +28,17 @@ Homebrew でインストールを実施します。
 brew install uv
 ```
 
-### 依存packageのインストール & 仮想環境の作成
+### 依存 package のインストール & 仮想環境の作成
 
 ```bash
 uv sync --frozen
 ```
 
-### IDEにPythonのインタープリターを設定（任意）
+### IDE に Python のインタープリターを設定（任意）
 
-開発を効率的に進める為にご自身がお使いのIDEやエディタにPythonインタープリターを設定します。
+開発を効率的に進める為にご自身がお使いの IDE やエディタに Python インタープリターを設定します。
 
-uvはPythonのインタープリターも含めてバージョン管理を行う事が可能なのでローカル環境で別途Pythonをインストールする必要はなく `./venv/bin/python` を指定すればOKです。
+uv は Python のインタープリターも含めてバージョン管理を行う事が可能なのでローカル環境で別途 Python をインストールする必要はなく `./venv/bin/python` を指定すれば OK です。
 
 ### アプリケーションの起動
 
@@ -54,7 +54,7 @@ make run
 brew install make
 ```
 
-ここまで出来たら [フロントエンドのアプリケーション](https://github.com/keitakn/realtime-api-web-console/tree/main/frontend) を起動して動作確認をします。
+ここまで出来たら [フロントエンドのアプリケーション](https://github.com/tetratensor/realtime-api-web-console/tree/main/frontend) を起動して動作確認をします。
 
 フロント側の環境変数は以下の通りに設定します。
 
@@ -66,7 +66,7 @@ NEXT_PUBLIC_GEMINI_REALTIME_API_SERVER_URL=ws://localhost:8000/realtime-apis/gem
 
 ## コンテナでの環境構築
 
-[Docker Desktop](https://www.docker.com/products/docker-desktop/) もしくは [OrbStack](https://orbstack.dev/) がインストールされている場合はDockerによる環境構築も可能です。
+[Docker Desktop](https://www.docker.com/products/docker-desktop/) もしくは [OrbStack](https://orbstack.dev/) がインストールされている場合は Docker による環境構築も可能です。
 
 以下のコマンドでコンテナを起動します。
 
@@ -74,9 +74,9 @@ NEXT_PUBLIC_GEMINI_REALTIME_API_SERVER_URL=ws://localhost:8000/realtime-apis/gem
 docker compose up --build -d
 ```
 
-※ 2回目以降は `docker compose up -d` だけで大丈夫です。
+※ 2 回目以降は `docker compose up -d` だけで大丈夫です。
 
-[フロントエンドのアプリケーション](https://github.com/keitakn/realtime-api-web-console/tree/main/frontend) の `NEXT_PUBLIC_GEMINI_REALTIME_API_SERVER_URL` を以下のように設定します。
+[フロントエンドのアプリケーション](https://github.com/tetratensor/realtime-api-web-console/tree/main/frontend) の `NEXT_PUBLIC_GEMINI_REALTIME_API_SERVER_URL` を以下のように設定します。
 
 ```
 NEXT_PUBLIC_GEMINI_REALTIME_API_SERVER_URL=ws://localhost:5555/realtime-apis/gemini
@@ -128,7 +128,7 @@ make typecheck-container
 
 `Makefile` に定義されているコマンドについて説明します。
 
-### Linterを実行
+### Linter を実行
 
 ```bash
 make lint
@@ -136,7 +136,7 @@ make lint
 
 コンテナ内では `make lint-container`
 
-### Formatterを実行
+### Formatter を実行
 
 ```bash
 make format
@@ -152,7 +152,7 @@ make test
 
 コンテナ内では `make test-container`
 
-### typecheckの実行
+### typecheck の実行
 
 ```bash
 make typecheck
